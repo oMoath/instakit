@@ -1,0 +1,29 @@
+{
+  "name": "instagram-audio-media-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Instagram media downloads, profile previews, and saved audio loops for Chromium, Firefox and userscript managers.",
+  "author": "oMoath (https://github.com/oMoath)",
+  "homepage": "https://github.com/oMoath",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "test:browser": "node tests/browser.cjs && node tests/tools-browser.cjs && node tests/engine-browser.cjs && node tests/userscript-browser.cjs",
+    "test:userscript": "node tests/userscript-browser.cjs",
+    "build:userscript": "node scripts/userscript.cjs",
+    "check": "node scripts/check.cjs && node scripts/userscript.cjs --check && prettier --check .",
+    "lint:firefox": "node scripts/lint-firefox.cjs",
+    "format": "prettier --write .",
+    "package": "npm run build:userscript && node scripts/package.cjs"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.0",
+    "prettier": "3.10.3",
+    "web-ext": "10.10.0"
+  }
+}

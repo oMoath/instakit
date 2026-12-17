@@ -1,0 +1,23 @@
+GSAP 3.15.1, distributed by GreenSock / Webflow.
+
+Source: https://www.npmjs.com/package/gsap/v/3.15.1
+
+License: https://gsap.com/standard-license
+
+The original copyright and license banner is retained in `gsap.min.js`.
+
+The MP4 assembly module in `src/muxer/muxer-core.mjs` is adapted from
+[hoaianle/Instagram-Downloader](https://github.com/hoaianle/Instagram-Downloader),
+revision `fba3e0439aa43eb5a792a50dda03c3da017e633d`, under the MIT license.
+The linked project also informed the on-demand media lookup and shortcode
+conversion. Its license is included in `INSTAGRAM-DOWNLOADER-LICENSE.txt`.
+
+Bundled MP4Box modules originate from that revision's `lib/mp4box/` directory.
+Their license is retained in `mp4box/LICENSE`. These files assemble audio and
+video locally; no remote media conversion service is used.
+The same module is bundled into `userscript/instagram-audio-media-tools.user.js`
+along with GSAP, MP4Box and the retained notices for userscript installation.
+
+Project code and modifications are copyright (c) 2026 oMoath
+(https://github.com/oMoath), under the root MIT license. Third-party copyright
+and license terms above remain applicable to their respective components.

@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Instagram Audio & Media Tools",
+  "version": "1.0.0",
+  "description": "Loop saved audio, download available media versions, and preview profile pictures.",
+  "minimum_chrome_version": "111",
+  "permissions": ["downloads"],
+  "host_permissions": ["https://*.fbcdn.net/*", "https://*.cdninstagram.com/*"],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*", "https://instagram.com/*"],
+      "js": [
+        "src/shared/media-parser.js",
+        "src/page/audio-player.js",
+        "src/page/media-cache.js",
+        "src/page/media-resolver.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.instagram.com/*", "https://instagram.com/*"],
+      "js": [
+        "vendor/gsap.min.js",
+        "src/content/ui-styles.js",
+        "src/content/ui.js",
+        "src/content/extension-runtime.js",
+        "src/shared/media-parser.js",
+        "src/content/muxer-client.js",
+        "src/content/image-quality.js",
+        "src/content/audio-controls.js",
+        "src/content/media-tools.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/muxer/*", "vendor/mp4box/*"],
+      "matches": ["https://www.instagram.com/*", "https://instagram.com/*"]
+    }
+  ],
+  "author": "oMoath",
+  "homepage_url": "https://github.com/oMoath"
+}
